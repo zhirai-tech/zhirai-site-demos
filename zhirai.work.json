@@ -132,7 +132,7 @@
     "只有前端样稿，登录、发帖、私信等需要后端的行为在静态环境下不会真的提交",
     "页面数据来自 data/snapshot.js 的演示快照，不是真实数据",
     "admin-media-v1 与 redesign 是单文件设计稿，交互只覆盖演示路径",
-    "没有打包好的 Release 产物，直接从仓库读"
+    "静态产物包是按快照打的 zip，要最新改动请直接用仓库里的文件"
   ],
   "updates": [
     {
@@ -143,7 +143,8 @@
         "client-v1 整站客户端设计稿，含深浅主题",
         "admin-media-v1 后台图片管理界面",
         "redesign 单文件整站改版稿",
-        "示例数据里的个人邮箱换成公开业务邮箱"
+        "示例数据里的个人邮箱换成公开业务邮箱",
+        "补上可直接下载的静态产物包（Release）"
       ]
     }
   ],
@@ -166,7 +167,7 @@
     "repo": "https://github.com/zhirai-tech/zhirai-site-demos",
     "site": "https://zhirai.cloud/#work/site-demos",
     "releases": "https://github.com/zhirai-tech/zhirai-site-demos/releases",
-    "download": ""
+    "download": "https://github.com/zhirai-tech/zhirai-site-demos/releases/download/snapshot-2026.12.24/zhirai-site-demos-static.zip"
   },
   "updatedAt": "2026-12-24"
 }
