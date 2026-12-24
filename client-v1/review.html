@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZHIRAI 客户端设计样稿 06 · 评审总览</title>
+    <link rel="icon" href="/assets/brand/zr-mark-white-64.png" />
+    <style>
+      :root { color-scheme: dark; --bg:#090d0a; --ink:#f2f0e5; --muted:#8a988d; --line:rgba(232,239,224,.13); --gold:#f0be77; }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei UI",sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      .wrap { width:min(1420px,calc(100% - 64px)); margin:0 auto; padding:46px 0 60px; }
+      header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+      .eyebrow { margin:0 0 12px; color:var(--gold); font:10px Consolas,monospace; letter-spacing:.16em; }
+      h1 { margin:0; font-family:"Palatino Linotype","Noto Serif SC","Songti SC",serif; font-size:58px; font-weight:500; line-height:1.1; letter-spacing:-.04em; }
+      .meta { color:var(--muted); font:10px Consolas,monospace; text-align:right; line-height:1.9; }
+      .preview-links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:8px; }
+      .preview-links a { padding:6px 10px; border:1px solid rgba(240,190,119,.28); border-radius:999px; color:var(--gold); font-size:10px; }
+      .preview-links a:hover { border-color:var(--gold); }
+      h2 { display:flex; align-items:baseline; gap:10px; margin:34px 0 14px; font:500 26px "Palatino Linotype","Noto Serif SC","Songti SC",serif; }
+      h2 small { color:var(--muted); font:10px Consolas,monospace; letter-spacing:.04em; }
+      .home-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+      .home-col { border:1px solid var(--line); background:#0e1510; overflow:hidden; }
+      .home-bar { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line); font-size:12px; }
+      .home-bar span { color:var(--gold); font:9px Consolas,monospace; letter-spacing:.08em; }
+      .home-crop { height:1080px; overflow:hidden; }
+      .home-crop img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+      .snap { display:block; border:1px solid var(--line); background:#0e1510; }
+      .snap .thumb { height:185px; overflow:hidden; background:#080c09; border-bottom:1px solid var(--line); }
+      .snap .thumb img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+      .snap .label { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:10px 12px 12px; }
+      .snap .label strong { font-size:12px; font-weight:600; }
+      .snap .label span { color:var(--muted); font:9px Consolas,monospace; white-space:nowrap; }
+      .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+      .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .mobiles { display:flex; gap:17px; align-items:flex-start; overflow:hidden; }
+      .mobile { width:calc((100% - 68px) / 5); border:1px solid var(--line); background:#0e1510; }
+      .mobile .thumb { height:430px; }
+      .mobile .thumb img { object-fit:cover; object-position:top center; }
+      .note { margin:9px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
+      footer { display:flex; justify-content:space-between; gap:20px; margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font:10px Consolas,monospace; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div><p class="eyebrow">ZHIRAI / CLIENT DESIGN PREVIEW 06</p><h1>新站开启 · 首页重做</h1></div>
+        <div class="meta">首页双主题 · 13 个页面 · 1600 / 897 / 390<br />ZHIRAI · 智睿科技 · 独立开发者<div class="preview-links"><a href="./index.html?theme=dark#/">打开深色预览</a><a href="./index.html?theme=light#/">打开明亮预览</a></div></div>
+      </header>
+
+      <h2>新版首页 <small>深色 / 明亮 · 完整页面见 shots/home-1600.png 与 home-light-1600.png</small></h2>
+      <div class="home-compare">
+        <a class="home-col" href="./shots/home-1600.png"><div class="home-bar">首页 · 深色主题 <span>DARK</span></div><div class="home-crop"><img src="./shots/home-1600.png" alt="新版首页深色主题" /></div></a>
+        <a class="home-col" href="./shots/home-light-1600.png"><div class="home-bar">首页 · 明亮主题 <span>LIGHT</span></div><div class="home-crop"><img src="./shots/home-light-1600.png" alt="新版首页明亮主题" /></div></a>
+      </div>
+      <p class="note">新版首页：新站开启主视觉（动态代码视频 + Agent 架构 / 游戏 / 短剧 / 开发四格视觉）→ 欢迎手记与四个入口 → 本期在展 → 工作台 / 社区近况 → 社区欢迎 CTA。右上角可随时切换深色 / 明亮主题。</p>
+
+      <h2>其余页面 · 深色 <small>沿用上一版设计方向，全部接入主题切换</small></h2>
+      <div class="grid">
+        <a class="snap" href="./shots/works-1600.png"><div class="thumb"><img src="./shots/works-1600.png" alt="作品列表" /></div><div class="label"><strong>作品列表</strong><span>/works</span></div></a>
+        <a class="snap" href="./shots/work-detail-1600.png"><div class="thumb"><img src="./shots/work-detail-1600.png" alt="作品详情" /></div><div class="label"><strong>作品详情</strong><span>/works/:slug</span></div></a>
+        <a class="snap" href="./shots/community-1600.png"><div class="thumb"><img src="./shots/community-1600.png" alt="社区" /></div><div class="label"><strong>社区</strong><span>/community</span></div></a>
+        <a class="snap" href="./shots/topic-detail-1600.png"><div class="thumb"><img src="./shots/topic-detail-1600.png" alt="帖子详情" /></div><div class="label"><strong>帖子详情</strong><span>/community/:slug</span></div></a>
+        <a class="snap" href="./shots/experiences-1600.png"><div class="thumb"><img src="./shots/experiences-1600.png" alt="经验" /></div><div class="label"><strong>经验</strong><span>/experiences</span></div></a>
+        <a class="snap" href="./shots/experience-detail-1600.png"><div class="thumb"><img src="./shots/experience-detail-1600.png" alt="经验详情" /></div><div class="label"><strong>经验详情</strong><span>/experiences/:slug</span></div></a>
+        <a class="snap" href="./shots/resources-1600.png"><div class="thumb"><img src="./shots/resources-1600.png" alt="工具与资源" /></div><div class="label"><strong>工具与资源</strong><span>/resources</span></div></a>
+        <a class="snap" href="./shots/resource-detail-1600.png"><div class="thumb"><img src="./shots/resource-detail-1600.png" alt="资源详情" /></div><div class="label"><strong>资源详情</strong><span>/resources/:slug</span></div></a>
+        <a class="snap" href="./shots/about-1600.png"><div class="thumb"><img src="./shots/about-1600.png" alt="关于" /></div><div class="label"><strong>关于</strong><span>/about</span></div></a>
+        <a class="snap" href="./shots/login-1600.png"><div class="thumb"><img src="./shots/login-1600.png" alt="登录注册" /></div><div class="label"><strong>登录 / 注册</strong><span>/login</span></div></a>
+        <a class="snap" href="./shots/account-1600.png"><div class="thumb"><img src="./shots/account-1600.png" alt="用户中心" /></div><div class="label"><strong>用户中心</strong><span>/account</span></div></a>
+        <a class="snap" href="./shots/account-messages-1600.png"><div class="thumb"><img src="./shots/account-messages-1600.png" alt="站内信" /></div><div class="label"><strong>站内信</strong><span>/account/messages</span></div></a>
+      </div>
+
+      <h2>作品数据 · 六项独立图标 + 单项明细 <small>收藏 / 下载 / 浏览 / 点赞 / 点踩 / 分享；每个图标单独悬停或点按</small></h2>
+      <div class="grid">
+        <a class="snap" href="./shots/stats-tooltip-works-1600.png"><div class="thumb"><img src="./shots/stats-tooltip-works-1600.png" alt="作品页悬停显示全平台明细" /></div><div class="label"><strong>作品页 · 悬停明细</strong><span>DARK</span></div></a>
+        <a class="snap" href="./shots/stats-tooltip-works-light-1600.png"><div class="thumb"><img src="./shots/stats-tooltip-works-light-1600.png" alt="明亮主题悬停显示平台明细" /></div><div class="label"><strong>作品页 · 明细 · 明亮</strong><span>LIGHT</span></div></a>
+        <a class="snap" href="./shots/stats-tooltip-home-dark-1600.png"><div class="thumb"><img src="./shots/stats-tooltip-home-dark-1600.png" alt="首页作品卡悬停显示平台明细" /></div><div class="label"><strong>首页 · 悬停明细</strong><span>HOME</span></div></a>
+        <a class="snap" href="./shots/stats-tooltip-works-390.png"><div class="thumb"><img src="./shots/stats-tooltip-works-390.png" alt="手机点按查看数据明细" /></div><div class="label"><strong>手机 · 点按明细</strong><span>390</span></div></a>
+      </div>
+      <p class="note">首页三张 16:9 卡片统一为「上图下内容」，不再一主两副。作品卡下六项数据分别是收藏、下载、浏览、点赞、点踩、分享；总数 = 有数据的来源相加，每个图标单独悬停 / 点按只显示该项明细（本站 / GitHub / npm，含周期）。npm 只有下载量，点踩暂无数据时显示 0。</p>
+
+      <h2>明亮主题抽查 <small>同一套结构、卡片和文字层级，只切换主题令牌</small></h2>
+      <div class="grid grid-3">
+        <a class="snap" href="./shots/work-detail-light-1600.png"><div class="thumb"><img src="./shots/work-detail-light-1600.png" alt="作品详情明亮主题" /></div><div class="label"><strong>作品详情 · 明亮</strong><span>/works/:slug</span></div></a>
+        <a class="snap" href="./shots/community-light-1600.png"><div class="thumb"><img src="./shots/community-light-1600.png" alt="社区明亮主题" /></div><div class="label"><strong>社区 · 明亮</strong><span>/community</span></div></a>
+        <a class="snap" href="./shots/login-light-1600.png"><div class="thumb"><img src="./shots/login-light-1600.png" alt="登录明亮主题" /></div><div class="label"><strong>登录 / 注册 · 明亮</strong><span>/login</span></div></a>
+      </div>
+
+      <h2>移动端 390px <small>新首页双主题与亮色内页</small></h2>
+      <div class="mobiles">
+        <a class="mobile" href="./shots/home-390.png"><div class="thumb"><img src="./shots/home-390.png" alt="移动首页深色" /></div><div class="label"><strong>首页 · 深色</strong></div></a>
+        <a class="mobile" href="./shots/home-light-390.png"><div class="thumb"><img src="./shots/home-light-390.png" alt="移动首页明亮" /></div><div class="label"><strong>首页 · 明亮</strong></div></a>
+        <a class="mobile" href="./shots/work-detail-light-390.png"><div class="thumb"><img src="./shots/work-detail-light-390.png" alt="移动作品详情明亮" /></div><div class="label"><strong>作品详情 · 明亮</strong></div></a>
+        <a class="mobile" href="./shots/login-light-390.png"><div class="thumb"><img src="./shots/login-light-390.png" alt="移动登录明亮" /></div><div class="label"><strong>登录 · 明亮</strong></div></a>
+        <a class="mobile" href="./shots/account-messages-light-390.png"><div class="thumb"><img src="./shots/account-messages-light-390.png" alt="移动站内信明亮" /></div><div class="label"><strong>站内信 · 明亮</strong></div></a>
+      </div>
+
+      <footer><span>静态设计样稿 06 · 未改动运行中 Demo</span><span>ZHIRAI · 智睿科技 · 独立开发者</span></footer>
+    </div>
+  </body>
+</html>

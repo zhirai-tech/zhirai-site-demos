@@ -1,0 +1,172 @@
+{
+  "schema": "zhirai.work/1",
+  "slug": "site-demos",
+  "order": 2,
+  "name": {
+    "zh": "个人站前端 Demo 集",
+    "en": "Personal Site Front-end Demos"
+  },
+  "category": {
+    "zh": "页面",
+    "en": "Web"
+  },
+  "version": "",
+  "status": "active",
+  "access": "free",
+  "license": "MIT",
+  "tagline": {
+    "zh": "几版个人博客式站点的前端样稿：纯静态、双击就能打开、不连任何后端。",
+    "en": "Front-end drafts of a personal blog-style site: fully static, open it by double-clicking, no backend at all."
+  },
+  "intro": {
+    "zh": [
+      "这里放的是个人站在开发过程中做过的几版前端样稿。全部是纯静态页面，没有后端、没有数据库、不调任何接口，双击 HTML 就能看。",
+      "三份样稿分别对应三件事：能点的整站客户端设计稿、后台图片管理界面、以及一份单文件改版稿。它们不是成品站，是把设计想法跑起来的实物。"
+    ],
+    "en": [
+      "These are the front-end drafts produced while building a personal site. Everything here is static: no backend, no database, no API calls. Double-click the HTML and it runs.",
+      "The three drafts cover three things: a clickable full-site client draft, an admin media board, and a single-file redesign. They are not a finished site; they are design ideas made runnable."
+    ]
+  },
+  "features": {
+    "zh": [
+      "client-v1：整站客户端设计稿，首页 / 作品 / 详情 / 社区 / 账号 / 资源 / 联系都能点，深浅两套主题",
+      "admin-media-v1：后台图片管理界面设计稿，单文件",
+      "redesign：单文件整站改版稿，一页里装下所有板块",
+      "数据来自 data/snapshot.js 里的演示快照，不需要起服务",
+      "零依赖：没有 npm install，没有构建步骤"
+    ],
+    "en": [
+      "client-v1: a clickable full-site client draft — home, works, detail, community, account, resources and contact, in both dark and light themes",
+      "admin-media-v1: an admin media management draft in a single file",
+      "redesign: a single-file redesign that holds every section on one page",
+      "Data comes from a demo snapshot in data/snapshot.js, so nothing has to be started",
+      "Zero dependencies: no npm install, no build step"
+    ]
+  },
+  "requirements": {
+    "zh": [
+      ["浏览器", "任意现代浏览器（Chrome / Edge / Firefox / Safari）"],
+      ["运行环境", "不需要 Node.js，也不需要数据库"],
+      ["打开方式", "直接打开 HTML 文件即可"]
+    ],
+    "en": [
+      ["Browser", "Any modern browser (Chrome / Edge / Firefox / Safari)"],
+      ["Runtime", "No Node.js and no database required"],
+      ["Opening", "Open the HTML file directly"]
+    ]
+  },
+  "install": {
+    "zh": [
+      {
+        "t": "直接打开",
+        "d": "下载仓库后双击对应目录里的 HTML 文件。",
+        "cmd": "client-v1/index.html\nadmin-media-v1/index.html\nredesign/zhirai-redesign.html"
+      },
+      {
+        "t": "或者起一个静态服务",
+        "d": "少数浏览器对 file:// 有额外限制时用这个，任意静态服务器都行。",
+        "cmd": "npx serve ."
+      },
+      {
+        "t": "切换深浅主题",
+        "d": "client-v1 的页头有主题按钮，点一下就换。"
+      }
+    ],
+    "en": [
+      {
+        "t": "Open it directly",
+        "d": "After downloading the repository, double-click the HTML file in the folder you want.",
+        "cmd": "client-v1/index.html\nadmin-media-v1/index.html\nredesign/zhirai-redesign.html"
+      },
+      {
+        "t": "Or run a static server",
+        "d": "Use this if your browser restricts file:// pages; any static server works.",
+        "cmd": "npx serve ."
+      },
+      {
+        "t": "Switch theme",
+        "d": "The client-v1 header has a theme button; one click flips it."
+      }
+    ]
+  },
+  "faq": {
+    "zh": [
+      {
+        "q": "登录、发帖、私信能真用吗？",
+        "a": "不能。这里只有前端，登录表单提交、发帖、私信都不会真的写进任何地方，刷新就还原。要看真实行为得跑完整站点。"
+      },
+      {
+        "q": "页面里的作品和数据是真的吗？",
+        "a": "不是。数据来自 data/snapshot.js 里的演示快照，作品名、统计数字都是样稿用的占位内容。"
+      },
+      {
+        "q": "为什么没有后端代码？",
+        "a": "这个仓库只放前端样稿，后端、数据库和部署配置都不在这里。"
+      },
+      {
+        "q": "打开后页面是空的？",
+        "a": "确认打开的是 client-v1/index.html 而不是只打开了 data 目录里的脚本；client-v1 依赖同级目录的 client.css、theme-light.css、app.js 和 data/snapshot.js，整个目录要一起拷。"
+      }
+    ],
+    "en": [
+      {
+        "q": "Do login, posting and messages actually work?",
+        "a": "No. This is front-end only: login, posting and messaging are not persisted anywhere, and a refresh resets everything. Real behaviour needs the full site."
+      },
+      {
+        "q": "Is the content on the page real?",
+        "a": "No. Everything comes from the demo snapshot in data/snapshot.js; project names and counters are placeholders for the draft."
+      },
+      {
+        "q": "Why is there no backend?",
+        "a": "This repository holds front-end drafts only. The backend, database and deployment configuration are not included."
+      },
+      {
+        "q": "The page is blank after opening it?",
+        "a": "Make sure you opened client-v1/index.html, not a script inside data/. client-v1 needs client.css, theme-light.css, app.js and data/snapshot.js from the same folder, so copy the whole directory."
+      }
+    ]
+  },
+  "knownIssues": [
+    "只有前端样稿，登录、发帖、私信等需要后端的行为在静态环境下不会真的提交",
+    "页面数据来自 data/snapshot.js 的演示快照，不是真实数据",
+    "admin-media-v1 与 redesign 是单文件设计稿，交互只覆盖演示路径",
+    "没有打包好的 Release 产物，直接从仓库读"
+  ],
+  "updates": [
+    {
+      "date": "2026-12-24",
+      "version": "",
+      "title": "首次公开三份前端样稿",
+      "items": [
+        "client-v1 整站客户端设计稿，含深浅主题",
+        "admin-media-v1 后台图片管理界面",
+        "redesign 单文件整站改版稿",
+        "示例数据里的个人邮箱换成公开业务邮箱"
+      ]
+    }
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "media": {
+    "cover": "screenshots/01-community.png",
+    "screenshots": [
+      "screenshots/01-community.png",
+      "screenshots/02-works.png"
+    ]
+  },
+  "links": {
+    "repo": "https://github.com/zhirai-tech/zhirai-site-demos",
+    "site": "https://zhirai.cloud/#work/site-demos",
+    "releases": "https://github.com/zhirai-tech/zhirai-site-demos/releases",
+    "download": ""
+  },
+  "updatedAt": "2026-12-24"
+}

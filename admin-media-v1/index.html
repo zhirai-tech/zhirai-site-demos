@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>图片管理 · 后台样稿 · ZHIRAI</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0b0c0d;
+      --surface: #111316;
+      --surface-2: #16191d;
+      --surface-3: #1b1f24;
+      --line: #24272b;
+      --line-strong: #34383d;
+      --text: #f3f4f6;
+      --muted: #9aa0a6;
+      --muted-2: #6f757c;
+      --gold: #f0be77;
+      --gold-soft: rgba(240, 190, 119, .12);
+      --danger: #e78f86;
+      --ok: #86d4a6;
+    }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 22px 16px;
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .side .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .side .brand img { width: 30px; height: 30px; object-fit: contain; }
+    .side .brand span { display: grid; line-height: 1.2; gap: 3px; }
+    .side .brand small { color: var(--muted-2); font-size: 11px; font-weight: 400; letter-spacing: 0; }
+    .nav-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      cursor: default;
+      font-size: 13.5px;
+    }
+    .nav-button svg { width: 17px; height: 17px; flex: 0 0 auto; opacity: .82; }
+    .nav-button.is-active { background: var(--surface-2); color: var(--text); }
+    .nav-button.is-child { margin: -2px 0 2px 16px; width: calc(100% - 16px); font-size: 12.5px; justify-content: flex-start; }
+    .nav-button.is-child svg { width: 16px; height: 16px; }
+    .side .bottom {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .side .bottom a { color: var(--muted); }
+
+    .main {
+      min-width: 0;
+      width: 100%;
+      max-width: 1500px;
+      padding: 26px 32px 64px;
+    }
+    .mobile-brand { display: none; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .topbar-title { display: flex; align-items: center; gap: 9px; }
+    .topbar h1 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 650; }
+    .help-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 19px;
+      height: 19px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted-2);
+      font-size: 11px;
+      line-height: 1;
+      cursor: help;
+    }
+    .help-dot.tiny { width: 17px; height: 17px; font-size: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 7px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: #555b62; background: var(--surface-3); }
+    .btn.primary { background: #f0f1f2; border-color: #f0f1f2; color: #0d0e10; font-weight: 600; }
+    .btn.primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
+    .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn.small { min-height: 29px; padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+    .btn.danger { color: var(--danger); }
+    .btn:disabled { opacity: .38; cursor: not-allowed; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      padding: 14px 16px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+    .stat-card .label { color: var(--muted-2); font-size: 12px; }
+    .stat-card .value { margin-top: 4px; font-size: 24px; font-weight: 620; letter-spacing: -.02em; }
+    .stat-card .value small { color: var(--muted-2); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+
+    .panel {
+      margin-bottom: 18px;
+      padding: 17px 18px 19px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .panel-title { display: flex; align-items: center; gap: 7px; }
+    .panel-title h2 { margin: 0; font-size: 15px; font-weight: 620; }
+    .panel-note { color: var(--muted-2); font-size: 12px; }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .slot-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #0f1113;
+    }
+    .slot-thumb {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0a0c0e;
+    }
+    .slot-thumb > img,
+    .slot-thumb > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .slot-thumb > video { object-fit: cover; }
+    .slot-thumb .builtin-preview { width: 100%; height: 100%; display: block; }
+    .slot-thumb .builtin-preview svg { width: 100%; height: 100%; display: block; }
+    .slot-status {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 2px 7px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 999px;
+      background: rgba(8, 10, 12, .72);
+      color: #d9dde0;
+      font-size: 10.5px;
+      line-height: 1.45;
+      backdrop-filter: blur(5px);
+    }
+    .slot-status.is-custom { border-color: rgba(240, 190, 119, .42); background: rgba(29, 23, 15, .86); color: var(--gold); }
+    .slot-status.is-builtin { color: #a8d8db; }
+    .slot-kind {
+      position: absolute;
+      right: 9px;
+      bottom: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(8, 10, 12, .75);
+      color: #cfd3d7;
+      font-size: 10px;
+    }
+    .slot-kind svg { width: 11px; height: 11px; }
+    .slot-copy { padding: 11px 12px 12px; }
+    .slot-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .slot-title-row h3 { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+    .slot-dim { flex: 0 0 auto; color: var(--muted-2); font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .slot-usage { margin: 3px 0 0; color: var(--muted); font-size: 11.5px; }
+    .slot-file { margin: 8px 0 11px; overflow: hidden; color: var(--muted-2); font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+    .slot-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .work-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .work-head,
+    .work-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 94px 98px 108px;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+    }
+    .work-head { color: var(--muted-2); font-size: 11.5px; border-bottom: 1px solid var(--line); }
+    .work-row { border-bottom: 1px solid var(--line); background: rgba(16, 19, 22, .55); }
+    .work-row:last-child { border-bottom: 0; }
+    .work-main { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .work-cover {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      aspect-ratio: 16 / 9;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #0b0e10;
+    }
+    .work-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .work-cover.is-empty img { width: 30px; height: 30px; object-fit: contain; opacity: .55; }
+    .work-name { min-width: 0; }
+    .work-name strong { display: block; overflow: hidden; font-size: 13px; font-weight: 560; text-overflow: ellipsis; white-space: nowrap; }
+    .work-name small { display: block; margin-top: 2px; color: var(--muted-2); font-size: 11px; }
+    .work-count,
+    .work-video { color: var(--muted); font-size: 12.5px; }
+    .work-video.is-empty { color: var(--muted-2); }
+    .work-video.is-set { color: var(--ok); }
+    .work-action { display: flex; justify-content: flex-end; }
+
+    .sample-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--muted-2);
+      font-size: 11.5px;
+    }
+    .sample-note code { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    dialog {
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 0;
+      background: #121417;
+      box-shadow: 0 24px 90px rgba(0, 0, 0, .55);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, .68); }
+    .media-dialog {
+      width: min(920px, calc(100vw - 30px));
+      max-height: 92vh;
+      overflow: hidden;
+    }
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 19px 22px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dialog-eyebrow { display: block; margin-bottom: 4px; color: var(--muted-2); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+    .dialog-head h2 { margin: 0; font-size: 18px; font-weight: 620; }
+    .dialog-close {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .dialog-close:hover { color: var(--text); border-color: var(--line-strong); }
+    .dialog-body { padding: 16px 22px 17px; max-height: calc(92vh - 153px); overflow-y: auto; }
+    .media-section { margin-bottom: 18px; }
+    .media-section:last-child { margin-bottom: 0; }
+    .media-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+    .media-section-title { display: flex; align-items: center; gap: 7px; }
+    .media-section-title h3 { margin: 0; font-size: 13px; font-weight: 600; }
+    .media-section-count { color: var(--muted-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .media-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .media-tile {
+      position: relative;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #0d1012;
+      text-align: left;
+      cursor: pointer;
+    }
+    .media-tile:hover { border-color: var(--line-strong); }
+    .media-tile.is-selected { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(240, 190, 119, .25); }
+    .media-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #080a0b; }
+    .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-tile-meta { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 7px 7px 8px; }
+    .media-tile-meta b { flex: 0 0 auto; color: var(--muted); font-size: 10.5px; font-weight: 500; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .media-tile-meta small { min-width: 0; overflow: hidden; color: var(--muted-2); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .cover-chip {
+      flex: 0 0 auto;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 10px;
+      font-style: normal;
+      line-height: 1.45;
+    }
+    .media-tile.is-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+      border-style: dashed;
+      color: var(--muted-2);
+      text-align: center;
+      font-size: 11.5px;
+    }
+    .media-tile.is-empty:hover { color: var(--gold); border-color: rgba(240, 190, 119, .45); background: rgba(240, 190, 119, .035); }
+    .media-tile.is-empty span { padding: 0 8px; }
+    .selected-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 9px 12px;
+      min-height: 43px;
+      margin-top: 9px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+    }
+    .selected-info { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .selected-info .order-no { color: var(--muted-2); font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .selected-info strong { max-width: 310px; overflow: hidden; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+    .silent { color: var(--muted-2); font-size: 12px; }
+    .selected-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .selected-actions .btn { min-height: 27px; padding: 3px 8px; font-size: 11.5px; }
+
+    .video-box { min-height: 57px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); padding: 8px 10px; }
+    .video-empty { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 0; border: 0; background: transparent; color: var(--muted); text-align: left; cursor: pointer; }
+    .video-empty:hover { color: var(--text); }
+    .plus-box { display: grid; place-items: center; width: 54px; height: 34px; border: 1px dashed var(--line-strong); border-radius: 6px; color: var(--muted-2); font-size: 17px; }
+    .video-empty:hover .plus-box { color: var(--gold); border-color: rgba(240, 190, 119, .45); }
+    .video-empty strong { display: block; font-size: 12px; font-weight: 500; }
+    .video-empty small { display: block; margin-top: 1px; color: var(--muted-2); font-size: 10.5px; }
+    .video-row { display: flex; align-items: center; gap: 10px; }
+    .video-icon-box { display: grid; place-items: center; width: 54px; height: 34px; flex: 0 0 auto; border-radius: 6px; background: var(--gold-soft); color: var(--gold); font-size: 13px; }
+    .video-meta { min-width: 0; flex: 1; }
+    .video-meta strong { display: block; overflow: hidden; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+    .video-meta small { color: var(--muted-2); font-size: 10.5px; }
+    .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      border-top: 1px solid var(--line);
+      background: #101215;
+    }
+    .dialog-foot-note { color: var(--muted-2); font-size: 11.5px; }
+    .dialog-foot-actions { display: flex; align-items: center; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 10;
+      max-width: calc(100vw - 32px);
+      padding: 9px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      background: #1a1d21;
+      color: var(--text);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 8px);
+      transition: opacity .16s ease, transform .16s ease;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1180px) {
+      .main { padding: 22px 24px 54px; }
+      .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr; }
+      .side { display: none; }
+      .mobile-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--muted); font-size: 12px; }
+      .mobile-brand img { width: 22px; height: 22px; }
+      .topbar { margin-bottom: 16px; }
+    }
+    @media (max-width: 700px) {
+      .main { padding: 18px 16px 44px; }
+      .topbar h1 { font-size: 20px; }
+      .slot-grid { grid-template-columns: 1fr; }
+      .panel { padding: 14px 12px 15px; border-radius: 10px; }
+      .panel-head { margin-bottom: 11px; }
+      .work-head { display: none; }
+      .work-table { border: 0; border-radius: 0; overflow: visible; display: grid; gap: 8px; }
+      .work-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px 10px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+      }
+      .work-row:last-child { border-bottom: 1px solid var(--line); }
+      .work-main { grid-column: 1 / -1; }
+      .work-count { grid-column: 1; align-self: center; }
+      .work-video { display: none; }
+      .work-count::after { content: " 张图片"; color: var(--muted-2); font-size: 11px; }
+      .work-action { grid-column: 2; grid-row: 2; }
+      .work-cover { width: 68px; }
+      .sample-note { display: block; line-height: 1.7; }
+      .media-dialog { width: calc(100vw - 20px); max-height: 94vh; border-radius: 12px; }
+      .dialog-head { padding: 15px 15px 12px; }
+      .dialog-head h2 { font-size: 16px; }
+      .dialog-body { padding: 13px 14px 14px; max-height: calc(94vh - 143px); }
+      .media-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-tile.is-empty { min-height: 88px; }
+      .selected-bar { align-items: flex-start; flex-direction: column; padding: 8px; }
+      .selected-actions { width: 100%; }
+      .dialog-foot { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px 13px; }
+      .dialog-foot-actions { justify-content: flex-end; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side" aria-label="管理后台导航（样稿）">
+      <div class="brand">
+        <img src="../../../assets/app-icons/zr-mark-32.png" alt="" />
+        <span><strong>ZHIRAI</strong><small>智睿科技 · 后台</small></span>
+      </div>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg><span>数据概览</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>作品管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>经验管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg><span>资源管理</span></button>
+      <button type="button" class="nav-button is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.4"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg><span>图片管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 3V5Z"/></svg><span>社区管理</span></button>
+      <button type="button" class="nav-button is-child"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 6h14v9H9l-4 3V6Z"/><path d="M9 10h6M9 13h4"/></svg><span>会话</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>用户管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 5.9L12 16.8 6.7 19.3l1.2-5.9L3.4 9.3l6-.7L12 3Z"/></svg><span>会员管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><span>订单管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg><span>分享管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18"/></svg><span>页脚管理</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><path d="M9 15h6" stroke-linecap="round"/></svg><span>AI 任务</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 10h17" stroke-linecap="round"/></svg><span>收款设置</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.2 2.4 2.4 4.8-5.2"/></svg><span>网站状态</span></button>
+      <button type="button" class="nav-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z"/></svg><span>账号安全</span></button>
+      <div class="bottom"><a href="../../../index.html">打开前台 ↗</a><span>退出登录</span></div>
+    </aside>
+
+    <main class="main">
+      <div class="mobile-brand"><img src="../../../assets/app-icons/zr-mark-32.png" alt="" /><span>ZHIRAI 后台 · 图片管理</span></div>
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>图片管理</h1>
+          <button type="button" class="help-dot" title="图片保存后在前台生效；上传会自动压缩为 WebP。站点图片可随时恢复默认素材。作品第一张图片自动作为封面，最多 5 张。">?</button>
+        </div>
+        <button type="button" class="btn small" id="refreshPreview">刷新</button>
+      </header>
+
+      <section class="cards" aria-label="图片概览">
+        <div class="stat-card"><div class="label">站点槽位</div><div class="value">08</div></div>
+        <div class="stat-card"><div class="label">作品图片</div><div class="value"><span id="statImages">06</span> <small>/ 25</small></div></div>
+        <div class="stat-card"><div class="label">作品视频</div><div class="value"><span id="statVideos">00</span> <small>/ 05</small></div></div>
+        <div class="stat-card"><div class="label">缺失封面</div><div class="value" id="statMissing">01</div></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h2>站点图片</h2>
+            <button type="button" class="help-dot tiny" title="用于首页与登录页的固定图片槽位，共 7 张图片和 1 段首页主视觉视频。上传只替换指定槽位，其他槽位保持不变。">?</button>
+          </div>
+          <span class="panel-note">7 张图片 · 1 段视频</span>
+        </div>
+        <div class="slot-grid" id="slotGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h2>作品图片与视频</h2>
+            <button type="button" class="help-dot tiny" title="每件作品最多 5 张图片，第一张为封面。可调整顺序、设为封面、替换、移除；宣传视频设置后在作品详情优先展示。">?</button>
+          </div>
+          <span class="panel-note">5 件作品</span>
+        </div>
+        <div class="work-table" id="workTable" role="table" aria-label="作品图片与视频"></div>
+      </section>
+
+      <div class="sample-note">
+        <span>静态样稿 · 可点击「更换」「管理图片」预览交互，文件只在浏览器内展示，不会上传到站点。</span>
+        <code>demo/design/admin-media-v1/index.html</code>
+      </div>
+    </main>
+  </div>
+
+  <input type="file" id="slotFile" hidden />
+  <input type="file" id="workImageFile" accept="image/jpeg,image/png,image/webp" hidden />
+  <input type="file" id="workVideoFile" accept="video/mp4,video/webm" hidden />
+
+  <dialog id="workDialog" class="media-dialog" aria-labelledby="workDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="dialog-eyebrow">作品素材</span>
+        <h2 id="workDialogTitle">作品图片与视频</h2>
+      </div>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <section class="media-section">
+        <div class="media-section-head">
+          <div class="media-section-title">
+            <h3>封面与图片</h3>
+            <span class="media-section-count" id="workImageCount">2 / 5</span>
+            <button type="button" class="help-dot tiny" title="第一张图片自动作为封面。选择图片后可设为封面、前移、后移、更换或移除；空位可继续上传。">?</button>
+          </div>
+        </div>
+        <div class="media-strip" id="workMediaStrip"></div>
+        <div class="selected-bar" id="selectedBar"></div>
+      </section>
+      <section class="media-section">
+        <div class="media-section-head">
+          <div class="media-section-title">
+            <h3>宣传视频</h3>
+            <button type="button" class="help-dot tiny" title="可选，支持 MP4 / WebM。设置后作品详情优先展示视频，图片仍保留在图片列表中。">?</button>
+          </div>
+        </div>
+        <div class="video-box" id="workVideoBox"></div>
+      </section>
+    </div>
+    <div class="dialog-foot">
+      <span class="dialog-foot-note" id="dialogFootNote"></span>
+      <div class="dialog-foot-actions">
+        <button type="button" class="btn small" data-dialog-close>取消</button>
+        <button type="button" class="btn primary small" id="saveWorkMedia">保存图片设置</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BASE = "../../../";
+    const AGENT_SVG = `<svg viewBox="0 0 320 260" role="img" aria-label="Agent 基础架构示意"><defs><pattern id="dotgrid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(240,190,119,.16)"/></pattern></defs><rect width="320" height="260" fill="#08150e"/><rect width="320" height="260" fill="url(#dotgrid)"/><circle cx="160" cy="137" r="76" fill="none" stroke="rgba(240,190,119,.25)" stroke-width="1" stroke-dasharray="3 7"/><g fill="none" stroke="rgba(240,190,119,.52)" stroke-width="1.4"><path d="M136 114L106 81M184 114L214 81M184 160L214 206M136 160L106 206"/></g><g fill="#0d1c14" stroke="rgba(240,190,119,.45)" stroke-width="1.1"><rect x="110" y="107" width="100" height="60" rx="5"/><rect x="10" y="62" width="96" height="34" rx="4"/><rect x="214" y="62" width="96" height="34" rx="4"/><rect x="214" y="194" width="96" height="34" rx="4"/><rect x="10" y="194" width="96" height="34" rx="4"/></g><g font-family="Consolas, monospace" font-size="24" text-anchor="middle" fill="#cdd6cb"><text x="58" y="88">PLAN</text><text x="262" y="88">TOOLS</text><text x="262" y="220">ACT</text><text x="58" y="220">MEMORY</text></g><g font-family="Consolas, monospace" text-anchor="middle"><text x="160" y="142" font-size="32" fill="#f0be77" letter-spacing="1.2">AGENT</text><text x="160" y="161" font-size="18" fill="#8a988d" letter-spacing="2">LOOP</text></g><g fill="#f0be77"><circle cx="110" cy="137" r="2.8"/><circle cx="210" cy="137" r="2.8"/><circle cx="160" cy="107" r="2.8"/><circle cx="160" cy="167" r="2.8"/></g></svg>`;
+
+    const slots = [
+      { key: "hero-video", kind: "video", title: "首页主视觉视频", usage: "首页 · 首屏背景视频", dim: "MP4", src: "assets/media/hero-code.mp4", poster: "assets/media/hero-code-poster.jpg", file: "hero-code.mp4", meta: "1920×1080 · 1.05 MB" },
+      { key: "hero-poster", kind: "image", title: "主视觉视频封面", usage: "首页 · 首屏背景封面", dim: "1600×900", src: "assets/media/hero-code-poster.jpg", file: "hero-code-poster.jpg", meta: "36 KB" },
+      { key: "scene-agent", kind: "builtin", title: "场景 01 · AGENT", usage: "首页 · 基础架构示意", dim: "矢量", file: "内置图形", meta: "默认内置示意" },
+      { key: "scene-game", kind: "image", title: "场景 02 · GAME", usage: "首页 · 游戏视觉", dim: "1200×800", src: "assets/media/game-controller.jpg", file: "game-controller.jpg", meta: "61 KB" },
+      { key: "scene-drama", kind: "image", title: "场景 03 · DRAMA", usage: "首页 · 短剧视觉", dim: "1200×800", src: "assets/media/film-set.jpg", file: "film-set.jpg", meta: "78 KB" },
+      { key: "scene-dev", kind: "image", title: "场景 04 · DEV", usage: "首页 · 开发视觉", dim: "1200×676", src: "assets/media/dev-desk.jpg", file: "dev-desk.jpg", meta: "135 KB" },
+      { key: "cta-bg", kind: "image", title: "首页底部背景图", usage: "首页 · 底部行动区", dim: "1600×1068", src: "assets/design/real/real-code.jpg", file: "real-code.jpg", meta: "267 KB" },
+      { key: "login-art", kind: "image", title: "登录页侧图", usage: "登录 · 注册页左侧", dim: "1200×750", src: "assets/works/short-drama-1.png", file: "short-drama-1.png", meta: "168 KB" }
+    ];
+
+    const defaultWorks = [
+      { slug: "yijing-ai-divination", name: "易经 AI 算命", category: "AI 创作工具", images: [], video: null },
+      { slug: "apartment-energy-manager", name: "ZHIRAI 公寓能耗管理", category: "网页应用", images: [{ src: "assets/works/dayz-1.png", name: "dayz-1.png" }], video: null },
+      { slug: "number-bomb", name: "数字炸弹（小游戏）", category: "小游戏 / 工具", images: [{ src: "assets/works/number-bomb-1.jpg", name: "number-bomb-1.jpg" }, { src: "assets/works/number-bomb-2.jpg", name: "number-bomb-2.jpg" }], video: null },
+      { slug: "listing-manager", name: "轻量化房源管理", category: "网页应用", images: [{ src: "assets/works/listing-manager-1.png", name: "listing-manager-1.png" }, { src: "assets/works/listing-manager-2.png", name: "listing-manager-2.png" }], video: null },
+      { slug: "zhirai-short-drama-agents", name: "ZHIRAI 短剧 Agent 插件", category: "Agent 插件", images: [{ src: "assets/works/short-drama-1.png", name: "short-drama-1.png" }], video: null }
+    ];
+
+    const $ = (selector) => document.querySelector(selector);
+    const pad2 = (value) => String(value).padStart(2, "0");
+    const asset = (src) => BASE + src;
+    const cloneWork = (work) => ({ ...work, images: work.images.map((image) => ({ ...image })), video: work.video ? { ...work.video } : null });
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const prettySize = (bytes) => bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
+    const savedWorks = new Map(defaultWorks.map((work) => [work.slug, cloneWork(work)]));
+    const slotUploads = new Map();
+    let slotUploadKey = "";
+    let workDraft = null;
+    let workFileMode = "add";
+    let toastTimer = 0;
+
+    function toast(message) {
+      const node = $("#toast");
+      node.textContent = message;
+      node.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => node.classList.remove("is-visible"), 2400);
+    }
+
+    function fileBaseName(src) {
+      return String(src || "").split("/").pop() || "";
+    }
+
+    function renderSlots() {
+      $("#slotGrid").innerHTML = slots.map((slot) => {
+        const custom = slotUploads.get(slot.key);
+        const imageSrc = custom?.url || (slot.src ? asset(slot.src) : "");
+        let media = "";
+        if (slot.kind === "builtin" && !custom) {
+          media = `<span class="builtin-preview">${AGENT_SVG}</span>`;
+        } else if (slot.kind === "video") {
+          media = custom
+            ? `<video muted loop playsinline preload="metadata" poster="${asset(slot.poster)}"><source src="${imageSrc}" type="${custom.type || "video/mp4"}" /></video>`
+            : `<img src="${asset(slot.poster)}" alt="${escapeHtml(slot.title)}" />`;
+        } else {
+          media = `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(slot.title)}" />`;
+        }
+        const status = custom
+          ? `<span class="slot-status is-custom">已更换预览</span>`
+          : slot.kind === "builtin"
+            ? `<span class="slot-status is-builtin">内置图形</span>`
+            : `<span class="slot-status">当前素材</span>`;
+        const kindLabel = slot.kind === "video"
+          ? `<span class="slot-kind"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>视频</span>`
+          : slot.kind === "builtin" && !custom
+            ? `<span class="slot-kind">内置</span>`
+            : "";
+        const file = custom ? `${custom.name} · ${custom.meta}` : `${slot.file} · ${slot.meta}`;
+        return `<article class="slot-card" data-slot-id="${slot.key}">
+          <div class="slot-thumb">${media}${status}${kindLabel}</div>
+          <div class="slot-copy">
+            <div class="slot-title-row"><h3>${escapeHtml(slot.title)}</h3><span class="slot-dim">${escapeHtml(slot.dim)}</span></div>
+            <p class="slot-usage">${escapeHtml(slot.usage)}</p>
+            <p class="slot-file" title="${escapeHtml(file)}">${escapeHtml(file)}</p>
+            <div class="slot-actions">
+              <button type="button" class="btn small" data-slot-upload="${slot.key}">${slot.kind === "video" ? "更换视频" : slot.kind === "builtin" && !custom ? "上传替换" : "更换图片"}</button>
+              <button type="button" class="btn small ghost" data-slot-reset="${slot.key}" ${custom ? "" : "disabled"}>恢复默认</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function saveWorkDraft() {
+      if (!workDraft) return;
+      savedWorks.set(workDraft.slug, {
+        ...savedWorks.get(workDraft.slug),
+        images: workDraft.images.map((image) => ({ ...image })),
+        video: workDraft.video ? { ...workDraft.video } : null
+      });
+    }
+
+    function renderWorkTable() {
+      const works = [...savedWorks.values()];
+      $("#statImages").textContent = pad2(works.reduce((total, work) => total + work.images.length, 0));
+      $("#statVideos").textContent = pad2(works.filter((work) => work.video).length);
+      $("#statMissing").textContent = pad2(works.filter((work) => !work.images.length).length);
+      $("#workTable").innerHTML = `<div class="work-head" role="row"><span>作品</span><span>图片</span><span>视频</span><span></span></div>` + works.map((work) => {
+        const cover = work.images[0];
+        return `<div class="work-row" role="row" data-work-row="${work.slug}">
+          <div class="work-main">
+            <span class="work-cover${cover ? "" : " is-empty"}">${cover ? `<img src="${escapeHtml(cover.src.startsWith("blob:") ? cover.src : asset(cover.src))}" alt="" />` : `<img src="${BASE}assets/app-icons/zr-mark-32.png" alt="暂无封面" />`}</span>
+            <span class="work-name"><strong>${escapeHtml(work.name)}</strong><small>${escapeHtml(work.category)}</small></span>
+          </div>
+          <div class="work-count">${pad2(work.images.length)} <span>/ 05</span></div>
+          <div class="work-video ${work.video ? "is-set" : "is-empty"}">${work.video ? "已设置" : "未设置"}</div>
+          <div class="work-action"><button type="button" class="btn small" data-work-open="${work.slug}">管理图片</button></div>
+        </div>`;
+      }).join("");
+    }
+
+    function handleSlotFile(file) {
+      if (!file || !slotUploadKey) return;
+      const slot = slots.find((item) => item.key === slotUploadKey);
+      const previous = slotUploads.get(slot.key);
+      if (previous?.url) URL.revokeObjectURL(previous.url);
+      const url = URL.createObjectURL(file);
+      let meta = prettySize(file.size);
+      if (slot.kind === "video") {
+        meta = `${file.type || "视频"} · ${meta}`;
+      } else {
+        const probe = new Image();
+        probe.onload = () => {
+          const entry = slotUploads.get(slot.key);
+          if (entry?.url === url) {
+            entry.meta = `${probe.naturalWidth}×${probe.naturalHeight} · ${meta}`;
+            renderSlots();
+          }
+        };
+        probe.src = url;
+      }
+      slotUploads.set(slot.key, { url, name: file.name, meta, type: file.type });
+      renderSlots();
+      toast(`已载入新${slot.kind === "video" ? "视频" : "图片"}预览（静态样稿，不会写入站点）`);
+      slotUploadKey = "";
+    }
+
+    function openWorkDialog(slug) {
+      const source = savedWorks.get(slug);
+      if (!source) return;
+      workDraft = cloneWork(source);
+      workDraft.selected = Math.min(Math.max(workDraft.selected || 0, 0), Math.max(workDraft.images.length - 1, 0));
+      workFileMode = "add";
+      $("#workDialogTitle").textContent = `${workDraft.name} · 图片与视频`;
+      renderWorkDialog();
+      $("#workDialog").showModal();
+    }
+
+    function renderWorkDialog() {
+      if (!workDraft) return;
+      const images = workDraft.images;
+      workDraft.selected = images.length ? Math.min(Math.max(workDraft.selected, 0), images.length - 1) : -1;
+      $("#workImageCount").textContent = `${pad2(images.length)} / 05`;
+      $("#workMediaStrip").innerHTML = Array.from({ length: 5 }, (_, index) => {
+        const image = images[index];
+        if (!image) {
+          return `<button type="button" class="media-tile is-empty" data-media-add><span>+ 上传第 ${index + 1} 张</span></button>`;
+        }
+        const selected = index === workDraft.selected;
+        return `<button type="button" class="media-tile${selected ? " is-selected" : ""}" data-media-select="${index}" aria-pressed="${selected}">
+          <span class="media-thumb"><img src="${escapeHtml(image.src.startsWith("blob:") ? image.src : asset(image.src))}" alt="${escapeHtml(image.name || `图片 ${index + 1}`)}" /></span>
+          <span class="media-tile-meta"><b>${pad2(index + 1)}</b>${index === 0 ? "<em class=\"cover-chip\">封面</em>" : ""}<small>${escapeHtml(image.name || fileBaseName(image.src))}</small></span>
+        </button>`;
+      }).join("");
+      renderSelectedBar();
+      renderVideoBox();
+      $("#dialogFootNote").textContent = `${pad2(images.length)} 张图片 · ${workDraft.video ? "已设置视频" : "未设置视频"}`;
+    }
+
+    function renderSelectedBar() {
+      if (!workDraft || !workDraft.images.length) {
+        $("#selectedBar").innerHTML = `<span class="silent">未选择图片，上传后将自动成为封面。</span>`;
+        return;
+      }
+      const index = workDraft.selected;
+      const image = workDraft.images[index];
+      $("#selectedBar").innerHTML = `<div class="selected-info"><span class="order-no">已选 ${pad2(index + 1)}</span>${index === 0 ? "<span class=\"cover-chip\">封面</span>" : ""}<strong title="${escapeHtml(image.name || "")}">${escapeHtml(image.name || "图片")}</strong></div>
+        <div class="selected-actions">
+          <button type="button" class="btn small" data-media-action="cover" ${index === 0 ? "disabled" : ""}>设为封面</button>
+          <button type="button" class="btn small" data-media-action="prev" ${index === 0 ? "disabled" : ""} aria-label="前移">←</button>
+          <button type="button" class="btn small" data-media-action="next" ${index === workDraft.images.length - 1 ? "disabled" : ""} aria-label="后移">→</button>
+          <button type="button" class="btn small" data-media-action="replace">更换图片</button>
+          <button type="button" class="btn small danger" data-media-action="remove">移除</button>
+        </div>`;
+    }
+
+    function renderVideoBox() {
+      if (!workDraft) return;
+      if (workDraft.video) {
+        $("#workVideoBox").innerHTML = `<div class="video-row">
+          <span class="video-icon-box">视频</span>
+          <span class="video-meta"><strong>${escapeHtml(workDraft.video.name)}</strong><small>${escapeHtml(workDraft.video.meta)}</small></span>
+          <button type="button" class="btn small" data-video-action="replace">更换</button>
+          <button type="button" class="btn small danger" data-video-action="remove">移除</button>
+        </div>`;
+      } else {
+        $("#workVideoBox").innerHTML = `<button type="button" class="video-empty" data-video-action="add"><span class="plus-box">+</span><span><strong>上传宣传视频</strong><small>MP4 / WebM · 暂无视频</small></span></button>`;
+      }
+    }
+
+    function openSlotFile(key) {
+      const slot = slots.find((item) => item.key === key);
+      if (!slot) return;
+      slotUploadKey = key;
+      const input = $("#slotFile");
+      input.accept = slot.kind === "video" ? "video/mp4,video/webm" : "image/jpeg,image/png,image/webp";
+      input.value = "";
+      input.click();
+    }
+
+    function openWorkImageFile(mode) {
+      workFileMode = mode;
+      const input = $("#workImageFile");
+      input.value = "";
+      input.click();
+    }
+
+    $("#slotGrid").addEventListener("click", (event) => {
+      const upload = event.target.closest("[data-slot-upload]");
+      if (upload) {
+        openSlotFile(upload.dataset.slotUpload);
+        return;
+      }
+      const reset = event.target.closest("[data-slot-reset]");
+      if (reset && !reset.disabled) {
+        const previous = slotUploads.get(reset.dataset.slotReset);
+        if (previous?.url) URL.revokeObjectURL(previous.url);
+        slotUploads.delete(reset.dataset.slotReset);
+        renderSlots();
+        toast("已恢复默认素材预览");
+      }
+    });
+
+    $("#slotFile").addEventListener("change", (event) => {
+      handleSlotFile(event.target.files?.[0]);
+    });
+
+    $("#workTable").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-work-open]");
+      if (button) openWorkDialog(button.dataset.workOpen);
+    });
+
+    $("#workMediaStrip").addEventListener("click", (event) => {
+      if (!workDraft) return;
+      if (event.target.closest("[data-media-add]")) {
+        openWorkImageFile("add");
+        return;
+      }
+      const tile = event.target.closest("[data-media-select]");
+      if (tile) {
+        workDraft.selected = Number(tile.dataset.mediaSelect);
+        renderWorkDialog();
+      }
+    });
+
+    $("#selectedBar").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-media-action]");
+      if (!button || !workDraft || !workDraft.images.length) return;
+      const action = button.dataset.mediaAction;
+      const images = workDraft.images;
+      const index = workDraft.selected;
+      if (action === "cover" && index > 0) {
+        images.unshift(images.splice(index, 1)[0]);
+        workDraft.selected = 0;
+      } else if (action === "prev" && index > 0) {
+        [images[index - 1], images[index]] = [images[index], images[index - 1]];
+        workDraft.selected = index - 1;
+      } else if (action === "next" && index < images.length - 1) {
+        [images[index + 1], images[index]] = [images[index], images[index + 1]];
+        workDraft.selected = index + 1;
+      } else if (action === "replace") {
+        openWorkImageFile("replace");
+        return;
+      } else if (action === "remove") {
+        images.splice(index, 1);
+        workDraft.selected = images.length ? Math.min(index, images.length - 1) : -1;
+      }
+      renderWorkDialog();
+    });
+
+    $("#workVideoBox").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-video-action]");
+      if (!button || !workDraft) return;
+      const action = button.dataset.videoAction;
+      if (action === "remove") {
+        workDraft.video = null;
+        renderWorkDialog();
+        toast("已移除视频（静态样稿预览）");
+        return;
+      }
+      const input = $("#workVideoFile");
+      input.value = "";
+      input.click();
+    });
+
+    $("#workImageFile").addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file || !workDraft) return;
+      const url = URL.createObjectURL(file);
+      const item = { src: url, name: file.name, custom: true };
+      if (workFileMode === "replace" && workDraft.images.length) {
+        const previous = workDraft.images[workDraft.selected];
+        if (previous?.src?.startsWith("blob:")) URL.revokeObjectURL(previous.src);
+        workDraft.images[workDraft.selected] = item;
+      } else if (workDraft.images.length < 5) {
+        workDraft.images.push(item);
+        workDraft.selected = workDraft.images.length - 1;
+      }
+      renderWorkDialog();
+      toast("已载入图片预览（静态样稿，不会写入站点）");
+      event.target.value = "";
+    });
+
+    $("#workVideoFile").addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file || !workDraft) return;
+      if (workDraft.video?.src?.startsWith("blob:")) URL.revokeObjectURL(workDraft.video.src);
+      workDraft.video = { src: URL.createObjectURL(file), name: file.name, meta: `${file.type || "视频"} · ${prettySize(file.size)}` };
+      renderWorkDialog();
+      toast("已载入视频预览（静态样稿，不会写入站点）");
+      event.target.value = "";
+    });
+
+    $("#saveWorkMedia").addEventListener("click", () => {
+      if (!workDraft) return;
+      saveWorkDraft();
+      $("#workDialog").close();
+      renderWorkTable();
+      toast("已保存作品图片设置（静态样稿预览）");
+    });
+
+    $("#workDialog").addEventListener("click", (event) => {
+      if (event.target === $("#workDialog")) $("#workDialog").close();
+    });
+    $("#workDialog").addEventListener("close", () => { workDraft = null; });
+    document.querySelectorAll("[data-dialog-close]").forEach((button) => button.addEventListener("click", () => $("#workDialog").close()));
+
+    $("#refreshPreview").addEventListener("click", () => {
+      renderSlots();
+      renderWorkTable();
+      toast("静态样稿已刷新预览");
+    });
+
+    renderSlots();
+    renderWorkTable();
+  </script>
+</body>
+</html>
